@@ -8,15 +8,15 @@ from django.urls import path, include
 from rest_framework import routers
 
 #imposta os atendentes as Views que conectam o usuário com os dados do banco de dados e os serializers que convertem os dados do banco de dados para json e vice-versa
-from tutorial.quickstart import views
+from quickstart import views
 
 #cria um roteador automático padrão que cria rotas automaticamente para cada viewset que você criar, então não é necessário criar uma rota para cada viewset manualmente e crie as atividades do CRUD (Create, Read, Update, Delete) para cada viewset que você criar.
 #cria uma tela com os endpoints 
 router = routers.DefaultRouter()
 
 #registra o endereço neste caso /Users/ e vincula a viewset UserViewSet que é responsável por lidar com as requisições para esse endpoint, então quando o usuário acessar /Users/ ele será direcionado para a viewset UserViewSet que irá lidar com a requisição e retornar os dados do banco de dados.
-router.register(r"Users", views.UserViewSet)
-router.register(r"Groups", views.GroupViewSet)
+router.register(r"users", views.UserViewSet)
+router.register(r"groups", views.GroupViewSet)
 
 
 #lista oficial de urls do sistema reconhecidos pelo Django
